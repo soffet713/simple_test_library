@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="main-content">
+    <h1>Welcome to the Library Dashboard!</h1>
+    <p>You have successfully logged in.</p>
+    <p>This is a secure page only accessible after authentication.</p>
+    <p>Click the button below to view all of the books in our catalog.</p>
+
+    <a th:href="@{/books}" class="btn link-btn">View All Books</a>
+</div>
+</body>
+</html>

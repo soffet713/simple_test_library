@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.title}"></title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="main-content">
+    <h2 th:text="${book.title}">Book Title</h2>
+
+    <div class="book-details-list">
+        <p><strong>Author:</strong> <span th:text="${book.author}">Author Name</span></p>
+        <p><strong>Publication Date:</strong> <span th:text="${#dates.format(book.publicationDate, 'yyyy-MM-dd')}">Publication Date</span></p>
+        <p><strong>Status:</strong> <span th:text="${book.isAvailable} ? 'Available' : 'Unavailable'">Status</span></p>
+        <p th:if="${!book.isAvailable}"><strong>Borrowed By:</strong> <span th:text="${book.borrowedBy.username}">Username</span></p>
+    </div>
+
+    <div class="button-container">
+        <form th:action="@{'/books/' + ${book.id} + '/borrow'}" method="post">
+            <button type="submit" class="btn" th:if="${book.isAvailable}">Borrow This Book</button>
+            <button type="submit" class="btn btn-return" th:unless="${book.isAvailable}"
+                    th:formaction="@{'/books/' + ${book.id} + '/return'}" method="post">Return This Book</button>
+        </form>
+        <a href="/books" class="link-btn">Back to Catalog</a>
+    </div>
+</div>
+</body>
+</html>

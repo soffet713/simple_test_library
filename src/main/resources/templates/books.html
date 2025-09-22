@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="main-content">
+        <div class="search-form-container">
+            <form th:action="@{/books}" method="get" class="search-form">
+                <input type="text" name="search" placeholder="Search by title or author" th:value="${param.search}" class="form-control">
+                <button type="submit" class="btn">Search</button>
+            </form>
+            <form th:action="@{/books}" method="get" class="clear-search-form">
+                <button type="submit" class="btn">Clear Search</button>
+            </form>
+        </div>
+
+        <h2>Book Catalog</h2>
+        <table class="book-table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publication Date</th>
+                <th>Availability</th>
+                <th>Check-Out</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td><a th:href="@{'/books/' + ${book.id}}" th:text="${book.title}">Title</a></td>
+                <td th:text="${book.author}">Author</td>
+                <td th:text="${#dates.format(book.publicationDate, 'yyyy-MM-dd')}">Publication Date</td>
+                <td th:text="${book.isAvailable} ? 'Available' : 'Unavailable'">Availability</td>
+                <td class="text-center">
+                    <form th:if="${book.isAvailable}" th:action="@{'/books/' + ${book.id} + '/borrow'}" method="post">
+                        <button type="submit" class="btn">Check Out</button>
+                    </form>
+                    <form th:if="${!book.isAvailable}" th:action="@{'/books/' + ${book.id} + '/return'}" method="post">
+                        <button type="submit" class="btn btn-return">Return</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

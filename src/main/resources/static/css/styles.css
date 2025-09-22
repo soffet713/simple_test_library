@@ -1,0 +1,176 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.main-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1600px; /* Increased max-width for larger content like tables */
+    text-align: center;
+    box-sizing: border-box;
+    margin: 50px 20px; /* Increased top margin for spacing */
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 25px;
+}
+
+/* General form and input styling */
+.form-container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 20px; /* Applied rounded edges */
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+}
+
+/* General button styling */
+.btn, .link-btn {
+    width: auto; /* Adjust to content width */
+    padding: 10px 20px; /* Increased padding for better feel */
+    border: none;
+    border-radius: 20px; /* Applied rounded edges */
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none; /* For links styled as buttons */
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover, .link-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Specific button widths if needed, for example in a form */
+.btn-full-width {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-return {
+    background-color: #a50000; /* Dark red */
+}
+
+.btn-return:hover {
+    background-color: #8c0000; /* A slightly darker red for the hover effect */
+}
+
+.button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.book-table {
+    width: 100%; /* The container limits width, so table can be 100% */
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.book-table th,
+.book-table td {
+    border: 1px solid #ddd;
+    text-align: left;
+    padding: 12px;
+}
+
+.book-table th {
+    background-color: #f2f2f2;
+}
+
+.search-form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* This creates the space between the two forms */
+    margin-bottom: 20px;
+    width: 50%;
+    max-width: 1600px;
+}
+
+/* Styling for the search bar form */
+.search-form {
+    flex-grow: 3;
+    display: flex;
+    gap: 10px; /* This creates the space between the input and the button */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling for the clear search button form */
+.clear-search-form {
+    flex-grow: 1;
+    display: flex;
+    justify-content: left;
+    align-items: left;
+}
+
+.text-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
